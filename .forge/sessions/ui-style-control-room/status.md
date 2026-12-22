@@ -9,6 +9,7 @@
 started: 2026-01-01T10:00:00Z, mode: A, base: main
 T1 done: <commit-sha> (reviewed: approved)
 B1 merged into forge/ui-style-control-room
+T3 done: ba00eab (reviewed: approved; on the session branch, B2 sequential)
 -->
 
 started: 2026-12-22T11:00:05Z, mode: A, base: main
@@ -26,10 +27,17 @@ B1 merged into forge/ui-style-control-room
 - [ ] T2 – DevTools Network, reload – `fonts.css`, `tokens.css`, `base.css` return `text/css`; both `.woff2` return `font/woff2` at about 352 KB (Inter) and 113 KB (JetBrains Mono), not the size of `index.html`.
 - [ ] T2 – DevTools Computed/Fonts pane on body text and on a mono element – the rendered fonts are Inter and JetBrains Mono, not the fallbacks.
 - [ ] T2 – DevTools Network Offline (or Wi-Fi off), hard reload – same fonts; no request to another origin.
+- [ ] T3 – Tab through the page – every link and button shows a visible 2px accent focus ring.
+- [ ] T3 – DevTools Rendering, deuteranopia emulation – the ok and unreachable states still differ by their text labels.
+- [ ] T3 – DevTools Rendering, prefers-reduced-motion: reduce – no button transition.
+- [ ] T3 – Compare against the Control Room board – muted text on the card, primary and danger buttons look as designed.
 
 ## Drive-by observations
 
 <!-- Things implementers noticed but deliberately did not change -->
+
+- `base.css` `.btn:hover` uses `filter: brightness(1.1)`; on the transparent `.btn-quiet` the hover feedback is weak (T3 reviewer).
+- `base.css` uses literal sizes for the status dot (10px) and the 44px touch target; a local custom property would be tidier (T3 reviewer).
 
 ## Completion
 

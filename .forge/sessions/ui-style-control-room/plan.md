@@ -46,7 +46,7 @@ image build or run time.
 
 ### T3: Add the base stylesheet
 
-- **Status**: pending
+- **Status**: done
 - **Category**: implementation
 - **Depends on**: T1
 - **Files**: `web/public/css/base.css`
