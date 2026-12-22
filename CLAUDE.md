@@ -30,11 +30,20 @@ contract (`.forge/workflows/README.md`) to Claude Code. It must not redefine pha
 cp .env.example .env                      # once; never commit .env
 docker compose build
 docker compose up -d                      # UI http://localhost:8080, API docs http://localhost:8080/api/docs
-docker compose run --rm backend pytest
-docker compose run --rm backend ruff check .
+docker compose run --rm --build backend pytest
+docker compose run --rm --build backend pytest tests/test_health.py::test_health_reports_ok_and_version   # one test
+docker compose run --rm --build backend ruff check .
+docker compose run --rm --build backend ruff format --check .
 docker compose logs -f backend
 docker compose down                       # named volumes keep the database and the stored maps
 ```
+
+- **The backend image bakes in the code** (`backend/Dockerfile` copies `app/` and `tests/`; there is no bind mount), so `run`
+  without `--build` tests the last built image, not your edits. `web/public/` is bind-mounted read-only: UI changes show on reload,
+  no build step.
+- `docker compose run backend …` needs `POSTGRES_PASSWORD` in `.env` and starts `db` (`depends_on`), even for tests that don't use it.
+- Backend routes must live under `/api/…` or `/ws/…`: nginx (`web/nginx.conf`) proxies only those prefixes and sends everything else
+  to the static UI. It also streams uploads without a size limit; keep that when touching the proxy.
 
 ## Architecture rules
 
