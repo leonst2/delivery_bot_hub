@@ -2,16 +2,45 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>delivery_bot_hub</title>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
 </head>
 <body>
-  <h1>delivery_bot_hub</h1>
-  <p>Placeholder until the web UI is built. Backend status: <span id="status">checking…</span></p>
-  <p><a href="/api/docs">API docs</a></p>
+  <main style="max-width: 640px; margin: 0 auto;">
+    <h1>delivery_bot_hub</h1>
+    <p class="text-muted">Placeholder until the web UI is built.</p>
+    <section class="card">
+      <div class="kv">
+        <span class="kv-key">Backend status</span>
+        <span class="kv-value">
+          <span id="status" class="status status-neutral"><span class="status-dot" aria-hidden="true"></span><span id="status-text">checking…</span></span>
+        </span>
+      </div>
+      <div class="kv">
+        <span class="kv-key">API docs</span>
+        <span class="kv-value"><a class="link-quiet" href="/api/docs">/api/docs</a></span>
+      </div>
+    </section>
+  </main>
   <script>
+    const statusEl = document.getElementById("status");
+    const textEl = document.getElementById("status-text");
+    function setStatus(variant, label, version) {
+      statusEl.className = "status status-" + variant;
+      textEl.textContent = label;
+      if (version !== undefined) {
+        const v = document.createElement("span");
+        v.className = "mono";
+        v.textContent = "v" + version;
+        textEl.append(" (", v, ")");
+      }
+    }
     fetch("/api/health").then(r => r.json())
-      .then(h => { document.getElementById("status").textContent = h.status + " (v" + h.version + ")"; })
-      .catch(() => { document.getElementById("status").textContent = "unreachable"; });
+      .then(h => setStatus(h.status === "ok" ? "ok" : "stop", String(h.status), h.version))
+      .catch(() => setStatus("stop", "unreachable"));
   </script>
 </body>
 </html>
