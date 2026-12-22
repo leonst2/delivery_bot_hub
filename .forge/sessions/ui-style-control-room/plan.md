@@ -61,7 +61,7 @@ reads the variables; it is independent of T2 as fallbacks cover the fonts.
 
 ### T4: Restyle the placeholder page with the new style
 
-- **Status**: pending
+- **Status**: done
 - **Category**: implementation
 - **Depends on**: T1, T2, T3
 - **Files**: `web/public/index.html`
@@ -75,7 +75,7 @@ one card, one status component and the mono class.
 
 ### T5: Document the style foundation in the README
 
-- **Status**: pending
+- **Status**: done
 - **Category**: docs
 - **Depends on**: T3
 - **Files**: `README.md`

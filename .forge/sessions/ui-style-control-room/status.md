@@ -10,6 +10,11 @@ started: 2026-01-01T10:00:00Z, mode: A, base: main
 T1 done: <commit-sha> (reviewed: approved)
 B1 merged into forge/ui-style-control-room
 T3 done: ba00eab (reviewed: approved; on the session branch, B2 sequential)
+T4 done: 5905b11 (reviewed: approved; served via nginx, all assets return their own type and size)
+T5 done: 3f52c01 (reviewed: approved)
+B3 merged into forge/ui-style-control-room
+checks: backend pytest 2 passed, ruff check ok, ruff format --check ok (run with a throwaway POSTGRES_PASSWORD; no .env present)
+diff cross-reference: every changed file is declared by a task, except CLAUDE.md, which is the separate pre-execution commit 99b252a the user asked for (not a task scope leak)
 -->
 
 started: 2026-12-22T11:00:05Z, mode: A, base: main
@@ -31,6 +36,9 @@ B1 merged into forge/ui-style-control-room
 - [ ] T3 – DevTools Rendering, deuteranopia emulation – the ok and unreachable states still differ by their text labels.
 - [ ] T3 – DevTools Rendering, prefers-reduced-motion: reduce – no button transition.
 - [ ] T3 – Compare against the Control Room board – muted text on the card, primary and danger buttons look as designed.
+- [ ] T4 – http://localhost:8080 with the backend running – green dot, label "ok" and "(v…)" with the version in JetBrains Mono.
+- [ ] T4 – `docker compose stop backend`, reload – red dot with the label "unreachable" (briefly grey "checking…" first); start the backend again afterwards.
+- [ ] T4 – Narrow window (about 360 px) – the card and the key-value rows don't overflow.
 
 ## Drive-by observations
 
