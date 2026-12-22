@@ -15,7 +15,7 @@ Every state shows a text label next to its colour; this is built into the status
 
 ### T1: Add the Control Room design tokens
 
-- **Status**: pending
+- **Status**: done
 - **Category**: implementation
 - **Depends on**: none
 - **Files**: `web/public/css/tokens.css`
@@ -30,7 +30,7 @@ selectors that style elements. Tests: none possible (see Out of scope); the valu
 
 ### T2: Add self-hosted variable fonts, licences and @font-face rules
 
-- **Status**: pending
+- **Status**: done
 - **Category**: chore
 - **Depends on**: none
 - **Files**: `web/public/fonts/InterVariable.woff2`, `web/public/fonts/JetBrainsMono-Variable.woff2`, `web/public/fonts/LICENSE-Inter.txt`, `web/public/fonts/LICENSE-JetBrainsMono.txt`, `web/public/css/fonts.css`
