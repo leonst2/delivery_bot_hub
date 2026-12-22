@@ -1,0 +1,6 @@
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+# dev and test
+httpx==0.29.0
+pytest==9.2.0
+ruff==0.17.8

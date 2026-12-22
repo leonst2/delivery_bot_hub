@@ -1,0 +1,55 @@
+# delivery_bot_hub: runs on the operator's laptop. `cp .env.example .env`, then `docker compose up -d`.
+# UI: http://localhost:8080  API docs: http://localhost:8080/api/docs
+name: delivery_bot_hub
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "${HUB_PORT:-8080}:80"
+    volumes:
+      - ./web/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web/public:/usr/share/nginx/html:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    build: ./backend
+    environment:
+      HUB_DATABASE_URL: postgresql://hub:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/hub
+      HUB_MAP_STORE: /data/maps
+    volumes:
+      - map-data:/data/maps
+    extra_hosts:
+      # The Unity sim's ROS container uses host networking: its robot agent is reachable here.
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: hub
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hub -d hub"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # storage: S3-compatible file storage for map bundles and recordings; the server is chosen in the MVP brainstorm.
+  # Until then map bundles go to the map-data volume (HUB_MAP_STORE).
+
+volumes:
+  db-data:
+  map-data:

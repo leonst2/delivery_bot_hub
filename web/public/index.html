@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>delivery_bot_hub</title>
+</head>
+<body>
+  <h1>delivery_bot_hub</h1>
+  <p>Placeholder until the web UI is built. Backend status: <span id="status">checking…</span></p>
+  <p><a href="/api/docs">API docs</a></p>
+  <script>
+    fetch("/api/health").then(r => r.json())
+      .then(h => { document.getElementById("status").textContent = h.status + " (v" + h.version + ")"; })
+      .catch(() => { document.getElementById("status").textContent = "unreachable"; });
+  </script>
+</body>
+</html>
