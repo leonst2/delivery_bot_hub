@@ -78,6 +78,19 @@ web (nginx)  ──/api, /ws──▶  backend (FastAPI)  ──▶  db (Postgre
 - The stop button cancels the mission. It is not a hardware emergency stop, and the UI says so.
 - A robot only accepts a hub it has been paired with. Robot tokens stay in the backend and never reach the browser.
 
+## UI style
+
+The UI follows a "Control Room" direction: a dark, calm surface with one accent colour, built for reading status at a glance. The style was
+chosen on a design canvas and is implemented as plain CSS in `web/public/`.
+
+- `css/tokens.css` holds the design tokens, `css/base.css` the base styles and components, `css/fonts.css` the `@font-face` rules.
+- Colours are named by role (ground, surface, line, accent, ok, warn, stop). No stylesheet outside `tokens.css` holds a literal colour.
+- Every state carries a text label next to its colour (the `.status` component), so no state is told apart by colour alone.
+- The stop button is a mission cancel. It is styled as such and its label contains "cancel"; it is not an emergency stop.
+- Wherever a map is shown, the ODbL attribution line (`.map-attribution`) is shown with it.
+- Inter and JetBrains Mono are self-hosted in `fonts/` under the SIL OFL 1.1, with their licences next to them, so the UI works offline.
+  Inter is the upstream 4.1 `InterVariable.woff2`. The JetBrains Mono woff2 was converted locally from the upstream variable TTF (2.304).
+
 ## Running the skeleton
 
 ```bash
