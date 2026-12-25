@@ -1,0 +1,25 @@
+/*
+ * Self-hosted fonts (SIL OFL 1.1; licence texts in /fonts/LICENSE-*.txt).
+ * Absolute paths on purpose: nginx answers a wrong asset path with index.html and status 200.
+ *
+ * Inter v4.1, https://github.com/rsms/inter/releases/tag/v4.1 (web/InterVariable.woff2, unmodified).
+ *   Axes: wght 100-900, opsz 14-32. Family name "InterVariable" matches the first entry of --font-sans.
+ * JetBrains Mono v2.304, https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304
+ *   Converted locally from the upstream variable TTF fonts/variable/JetBrainsMono[wght].ttf to woff2
+ *   (container conversion only, no subsetting). Axis: wght 100-800.
+ */
+@font-face {
+  font-family: "InterVariable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+}

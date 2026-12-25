@@ -1,0 +1,250 @@
+/*
+ * Control Room base styles.
+ *
+ * Load order: fonts.css, tokens.css, base.css. Every colour comes from a custom property in tokens.css;
+ * no literal colours here (the keywords transparent and currentColor are fine).
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-outer);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-5);
+  background: var(--ground);
+  color: var(--text);
+}
+
+/* Typography */
+
+h1,
+.heading {
+  margin: 0 0 var(--space-5);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.15;
+}
+
+h2,
+h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-body-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-sm {
+  font-size: var(--font-size-body-sm);
+}
+
+/* Small uppercase label above a value or a section. */
+.label {
+  color: var(--text-muted);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+/* Numbers, ids, coordinates, hashes. */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links and the quiet style */
+
+a,
+.link-quiet {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Quiet link: muted, underlined only on hover; for secondary links such as the API docs. */
+.link-quiet {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.link-quiet:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Focus: one visible ring in the accent for every interactive element. */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.link-quiet:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+/* Card */
+
+.card {
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Key-value row: label on the left, value on the right, hairline between rows. */
+.kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.kv:last-child {
+  border-bottom: 0;
+}
+
+.kv-key {
+  color: var(--text-muted);
+  font-size: var(--font-size-body-sm);
+}
+
+.kv-value {
+  color: var(--text);
+  text-align: right;
+}
+
+/*
+ * Status component: a dot plus a visible text label in ONE element.
+ * Rule: colour is never the only signal. Every status must carry its text label ("ok", "unreachable",
+ * "checking", ...). The dot is decorative (aria-hidden in the markup); the label is the signal.
+ * Markup: <span class="status status-ok"><span class="status-dot" aria-hidden="true"></span>ok</span>
+ * Variants: status-ok, status-warn, status-stop, status-neutral (default).
+ */
+.status {
+  --status-color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-size: var(--font-size-state);
+  font-weight: var(--font-weight-semibold);
+}
+
+.status-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--status-color);
+}
+
+.status-ok {
+  --status-color: var(--state-ok);
+}
+
+.status-warn {
+  --status-color: var(--state-warn);
+}
+
+.status-stop {
+  --status-color: var(--state-stop);
+}
+
+.status-neutral {
+  --status-color: var(--text-muted);
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 120ms ease;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.btn-quiet {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+/*
+ * Danger button: for "Cancel mission" only. It cancels a mission; it is not a hardware emergency stop,
+ * so no alarm styling, no full-width red banner. The label must contain the word "cancel".
+ */
+.btn-danger {
+  background: var(--state-stop);
+  color: var(--text-on-stop);
+}
+
+/* Map attribution (ODbL): small, muted, always legible; show it wherever a map is shown. */
+.map-attribution {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.4;
+}
+
+.map-attribution a {
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
